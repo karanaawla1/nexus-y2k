@@ -11,14 +11,21 @@
 
 ### ✦ *where worlds connect* ✦
 
-**A Y2K pastel social media app — pure HTML, CSS & JS. No frameworks. No build tools. Just vibes.** 🌸
+[![Live Demo](https://img.shields.io/badge/🌸_Live_Demo-nexus--y2k.netlify.app-ff6eb4?style=for-the-badge)](https://nexus-y2k.netlify.app)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/nexus-y2k/deploy-status)](https://nexus-y2k.netlify.app)
+
+**A Y2K pastel-themed social media app — pure HTML, CSS & JS. No frameworks. No build tools. Just vibes.** 🌸
 
 <br>
 
 ![HTML](https://img.shields.io/badge/HTML5-ff6eb4?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-c084fc?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-67e8f9?style=for-the-badge&logo=javascript&logoColor=black)
-![No Framework](https://img.shields.io/badge/No_Framework-fbbf24?style=for-the-badge&logoColor=black)
+![Netlify](https://img.shields.io/badge/Deployed-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+
+<br>
+
+> 🔗 **[nexus-y2k.netlify.app](https://nexus-y2k.netlify.app)** — Live & deployed ✦
 
 </div>
 
@@ -28,21 +35,23 @@
 
 > *"Products feel magical not from features — it's the micro-moments between actions. The animations, the empty states, the error messages. That's where the soul lives."*
 
-Nexus is a fully functional **Y2K pastel-themed social media frontend** built with zero dependencies. Open `index.html` and it just works — no npm install, no webpack, no nonsense.
+Nexus is a fully functional **Y2K pastel-themed social media frontend** built with zero dependencies. 6 pages, dark mode, mobile responsive, sparkle animations — open and enjoy!
 
 ---
 
 ## 🚀 quick start
 
 ```bash
-# clone the repo
-git clone https://github.com/karanaawla1/nexus-y2k.git
+# Option 1 — Just visit the live site
+https://nexus-y2k.netlify.app
 
-# open in browser — that's literally it
-open nexus-y2k/index.html
+# Option 2 — Run locally
+git clone https://github.com/karanaawla1/nexus-y2k.git
+cd nexus-y2k
+open index.html
 ```
 
-> **Or just download the ZIP, extract it, and double-click `index.html`.** Done. Live. 🌸
+> No npm install. No build step. Just open `index.html` and it works. 🌸
 
 ---
 
@@ -64,7 +73,7 @@ nexus-y2k/
 │   └── 🎨 main.css                ← everything pretty
 │
 ├── 📁 js/
-│   ├── 🖼️  images.js              ← swap images here
+│   ├── 🖼️  images.js              ← image config
 │   ├── 🗄️  data.js                ← mock users + posts
 │   └── ⚙️  app.js                 ← shared logic + components
 │
@@ -108,48 +117,23 @@ Fonts ────────────────────────�
 
 ```
 ✦ 6 fully navigable pages
-✦ dark mode toggle — remembered across sessions
-✦ mobile responsive — bottom nav + FAB button
+✦ dark mode — saved to localStorage
+✦ mobile responsive — bottom nav + FAB
 ✦ sparkle animation on every interaction ✨
-✦ like, repost, bookmark, share — all working
-✦ post composer — live posts appear in feed
-✦ real chat interface with send functionality
+✦ like, repost, bookmark, share
+✦ post composer — live posts in feed
+✦ real chat interface
 ✦ stories bar with gradient rings
-✦ trending topics + explore photo grid
+✦ trending + explore photo grid
 ✦ Y2K pastel aesthetic — light + dark
+✦ deployed live on Netlify 🚀
 ```
 
 ---
 
-## 🌙 dark mode
+## 🌙 dark / light mode
 
-The toggle is in the sidebar next to the Nexus logo. Your preference is saved to `localStorage` — so every time you come back, your vibe is remembered. 💜
-
----
-
-## 🖼️ swap your own images
-
-Open `js/images.js` and replace the URLs:
-
-```js
-const IMAGES = {
-  avatars: {
-    arjun: "https://your-image.com/arjun.jpg",
-  },
-  posts: [
-    "https://your-image.com/post1.jpg",
-  ],
-};
-```
-
----
-
-## 🚀 deploy in 30 seconds
-
-**Netlify Drop** — no account needed:
-1. Go to **[app.netlify.com/drop](https://app.netlify.com/drop)**
-2. Drag your `nexus-y2k` folder onto the page
-3. Get a live URL instantly ✦
+Click the 🌙 toggle next to the Nexus logo in the sidebar. Your preference is saved — every time you come back, your vibe is remembered. 💜
 
 ---
 
@@ -159,10 +143,10 @@ const IMAGES = {
 |------|-----|
 | Structure | Semantic HTML5 |
 | Styling | Pure CSS3 — variables, animations, grid, flexbox |
-| Logic | Vanilla JavaScript — no jQuery, no React |
+| Logic | Vanilla JavaScript — zero dependencies |
 | Fonts | Google Fonts — Fredoka One + Nunito |
-| Images | Picsum Photos + Pravatar (placeholders) |
-| Deploy | Netlify / GitHub Pages / Vercel |
+| Images | Picsum Photos + Pravatar |
+| Hosting | **Netlify** — [nexus-y2k.netlify.app](https://nexus-y2k.netlify.app) |
 
 ---
 
@@ -170,13 +154,19 @@ const IMAGES = {
 
 ```
 🤍 → 💖     like a post
-🔁          repost it
+🔁          repost
 🌟          save to bookmarks
-✦           open compose modal
-💌          open a chat
-🌙 / ☀️     toggle dark / light mode
+✦           new post modal
+💌          open chat
+🌙 / ☀️     dark / light mode
 ✨           sparkle on every click
 ```
+
+---
+
+## 📸 preview
+
+> 🔗 Visit live → **[nexus-y2k.netlify.app](https://nexus-y2k.netlify.app)**
 
 ---
 
@@ -185,5 +175,7 @@ const IMAGES = {
 **made with 💕 by [@karanaawla1](https://github.com/karanaawla1)**
 
 *Nexus Y2K — where worlds connect ✦*
+
+[![Visit Site](https://img.shields.io/badge/Visit_Live_Site-ff6eb4?style=for-the-badge&logo=netlify&logoColor=white)](https://nexus-y2k.netlify.app)
 
 </div>
