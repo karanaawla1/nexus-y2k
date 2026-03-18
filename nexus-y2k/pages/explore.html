@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Explore 🌈</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <meta name="theme-color" content="#ff6eb4">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/images.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  let activeTab = 0;
+
+  function renderExplore() {
+    return `
+    <div class="page-header">
+      <h2>🌈 Explore</h2>
+      <button class="header-btn" onclick="showToast('🔥 Filter options~')">🎛️</button>
+    </div>
+
+    <div style="padding:12px 18px;border-bottom:2px solid var(--b1);background:var(--s1)">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search posts, people, vibes~ ✨" style="font-size:14px;padding:11px 16px 11px 40px;border-radius:999px" oninput="handleSearch(this.value)">
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab ${activeTab===0?'active':''}" onclick="switchTab(0)">🔥 Trending</div>
+      <div class="tab ${activeTab===1?'active':''}" onclick="switchTab(1)">📸 Photos</div>
+      <div class="tab ${activeTab===2?'active':''}" onclick="switchTab(2)">🦋 People</div>
+    </div>
+
+    <div id="explore-body" style="overflow-y:auto">
+      ${renderTab()}
+    </div>`;
+  }
+
+  function renderTab() {
+    if (activeTab === 0) {
+      return `
+        <div style="padding:14px 18px">
+          ${TRENDING.map((t, i) => `
+            <div class="trend-item" style="padding:13px 0;border-bottom:2px solid var(--b1)" onclick="spark(event);showToast('Searching ${t.tag}~')">
+              <span class="trend-rank" style="font-size:18px">${i + 1}</span>
+              <div style="flex:1">
+                <div class="trend-cat">${t.cat}</div>
+                <div class="trend-tag" style="font-size:18px;margin:3px 0">${t.tag}</div>
+                <div class="trend-count">${t.n}</div>
+              </div>
+              ${t.fire ? '<span style="font-size:20px">🔥</span>' : ''}
+            </div>`).join('')}
+        </div>
+        <div style="padding:18px 18px 8px;font-family:\'Fredoka One\',sans-serif;font-size:16px;color:var(--t1)">💡 Suggested Posts</div>
+        ${POSTS.slice(0, 2).map((p, i) => renderPost(p, i)).join('')}`;
+    }
+
+    if (activeTab === 1) {
+      return `
+        <div class="explore-grid">
+          ${IMAGES.explore.map((img, i) => `
+            <div class="explore-item ${i === 0 ? 'featured' : ''}" onclick="spark(event);showToast('💖 Saved!')">
+              <img src="${img}" alt="explore" loading="lazy">
+              <div class="explore-overlay">
+                <span class="explore-stat">💖 ${(Math.random() * 5 + 1).toFixed(1)}K</span>
+                <span class="explore-stat">💬 ${Math.floor(Math.random() * 200 + 30)}</span>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    return `
+      <div>
+        ${USERS.filter(u => !u.isMe).map(u => `
+          <div style="display:flex;align-items:flex-start;gap:12px;padding:15px 18px;border-bottom:2px solid var(--b1);cursor:pointer;transition:background .15s"
+            onmouseover="this.style.background='rgba(255,110,180,0.05)'" onmouseout="this.style.background=''"
+            onclick="window.location='profile.html'">
+            <div style="width:50px;height:50px;border-radius:50%;padding:2.5px;background:var(--grd);flex-shrink:0;box-shadow:var(--shadow-sm)">
+              <img src="${u.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)">
+            </div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:800;color:var(--t1);display:flex;align-items:center;gap:6px;margin-bottom:2px">
+                ${u.name}
+                ${u.verified ? '<span class="verified-badge">NEXUS</span>' : ''}
+              </div>
+              <div style="font-size:12px;font-weight:600;color:var(--t3);margin-bottom:5px">${u.handle} · ${fmt(u.followers)} followers</div>
+              <div style="font-size:13px;font-weight:600;color:var(--t2);line-height:1.5">${u.bio}</div>
+            </div>
+            <button class="follow-btn" onclick="event.stopPropagation();spark(event);toggleFollow(this,'${u.name}')">Follow 💕</button>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function switchTab(i) {
+    activeTab = i;
+    document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('active', i === j));
+    document.getElementById('explore-body').innerHTML = renderTab();
+  }
+
+  // fix paths for pages folder
+  const _renderSidebar = renderSidebar;
+  window.renderSidebar = (p) => _renderSidebar(p).replace(/href="\.\.\/index\.html"/g, 'href="../index.html"');
+
+  document.getElementById('root').innerHTML = `
+    <div class="app-layout">
+      ${renderSidebar('explore').replace('href="../index.html"', 'href="../index.html"')}
+      <main class="main-content">${renderExplore()}</main>
+      ${renderRightPanel()}
+    </div>
+    ${renderComposeModal()}`;
+</script>
+</body>
+</html>

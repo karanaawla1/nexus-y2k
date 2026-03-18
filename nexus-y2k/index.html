@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Where Worlds Connect ✦</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="shortcut icon" href="images/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nexus — Where Worlds Connect">
+  <meta property="og:description" content="Your Y2K social universe ✨ Connect, share, vibe.">
+  <meta property="og:image" content="https://picsum.photos/seed/nexus_og/1200/630">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ff6eb4">
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="root"></div>
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/images.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function renderHomeFeed() {
+    const me = getMe();
+    return `
+    <div class="page-header">
+      <h2>✦ Nexus</h2>
+      <div style="display:flex;gap:8px">
+        <button class="header-btn" onclick="showToast('🔮 AI suggestions~')">🔮</button>
+        <button class="header-btn" onclick="showToast('⚙️ Settings~')">⚙️</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab active">✨ For You</div>
+      <div class="tab" onclick="showToast('💕 Following feed~')">Following</div>
+      <div class="tab" onclick="showToast('🔴 Live now~')">🔴 Live</div>
+    </div>
+
+    <!-- Stories -->
+    <div class="stories-bar">
+      <div class="story-item">
+        <div class="story-add" onclick="showToast('📸 Add your story~')">+</div>
+        <span class="story-label">Your Story</span>
+      </div>
+      ${STORIES.map(s => {
+        const u = getUserById(s.userId);
+        return `
+        <div class="story-item" onclick="spark(event);showToast('▶️ ${u.name} story~')">
+          <div class="story-ring ${s.seen ? 'seen' : ''}">
+            <img src="${u.avatar}" alt="${u.name}">
+          </div>
+          <span class="story-label">${u.name.split(' ')[0]}</span>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- Compose -->
+    <div class="compose-box">
+      <div class="compose-ring"><img src="${me.avatar}" alt="me"></div>
+      <div class="compose-area">
+        <textarea class="compose-textarea" placeholder="Share your vibe~ ✨" rows="2" onclick="openCompose()"></textarea>
+        <div class="compose-toolbar">
+          <button class="compose-tool" onclick="showToast('📷 Image~')">📷</button>
+          <button class="compose-tool" onclick="showToast('🎬 Video~')">🎬</button>
+          <button class="compose-tool" onclick="showToast('🎵 Music~')">🎵</button>
+          <button class="compose-tool" onclick="showToast('🌈 Mood~')">🌈</button>
+          <button class="submit-btn" onclick="openCompose()">Post ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div id="main-feed">
+      ${POSTS.map((p, i) => renderPost(p, i)).join('')}
+    </div>
+
+    <!-- Load more -->
+    <div style="padding:28px;text-align:center">
+      <button onclick="loadMore(this)" style="background:var(--grd2);border:2px solid var(--b2);color:var(--pk);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;padding:11px 28px;border-radius:999px;cursor:pointer;transition:all .2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        Load more vibes~ 🌸
+      </button>
+    </div>`;
+  }
+
+  function loadMore(btn) {
+    btn.textContent = 'Loading... ✨';
+    btn.disabled = true;
+    setTimeout(() => {
+      const morePosts = [
+        {
+          id: 101, userId: 3,
+          text: "rest is productive bestie 💭 you cannot pour from an empty cup. take the break. your ideas will thank you later 🌸✨",
+          image: null, likes: 8920, comments: 234, reposts: 1203, views: "88K",
+          time: '2d', liked: false, reposted: false, bookmarked: false
+        },
+        {
+          id: 102, userId: 5,
+          text: "the best feature you can build is the one your users don't know they needed yet. discovery > feature requests 💡 #product",
+          image: IMAGES.posts[3], likes: 3410, comments: 178, reposts: 567, views: "41K",
+          time: '2d', liked: false, reposted: false, bookmarked: false
+        }
+      ];
+      const feed = document.getElementById('main-feed');
+      morePosts.forEach((p, i) => {
+        const d = document.createElement('div');
+        d.innerHTML = renderPost(p, i);
+        feed.appendChild(d.firstElementChild);
+      });
+      btn.textContent = 'You\'re all caught up~ ✨';
+      btn.style.background = 'var(--s2)';
+    }, 900);
+  }
+
+  // Mount
+  document.getElementById('root').innerHTML = `
+    <div class="app-layout">
+      ${renderSidebar('home')}
+      <main class="main-content">${renderHomeFeed()}</main>
+      ${renderRightPanel()}
+    </div>
+    ${renderComposeModal()}`;
+</script>
+</body>
+</html>

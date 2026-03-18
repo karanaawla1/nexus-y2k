@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Messages 💌</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <meta name="theme-color" content="#ff6eb4">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="toast-container" class="toast-container"></div>
+<script src="../js/images.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  let activeChat = null;
+  const MSGS_LIST = [
+    { userId:2, lastMsg:"omg your design system is so clean bestie 😭✨", time:"2m",  unread:3 },
+    { userId:3, lastMsg:"bro did you see that new JS framework drop?",    time:"15m", unread:1 },
+    { userId:4, lastMsg:"Lisbon pics coming soon~ 🌸",                    time:"1h",  unread:0 },
+    { userId:5, lastMsg:"can we hop on a call tmrw?",                     time:"3h",  unread:0 },
+    { userId:6, lastMsg:"tysm for the feedback 💕",                       time:"1d",  unread:0 },
+  ];
+  const CHATS = {
+    2:[{f:2,t:"hey!! loved your recent post 💖",time:"10:30 AM"},{f:1,t:"aww thank you bestie 🥹✨",time:"10:31 AM"},{f:2,t:"omg your design system is so clean bestie 😭✨",time:"10:32 AM"}],
+    3:[{f:3,t:"yo check this out",time:"9:15 AM"},{f:1,t:"sending now!",time:"9:16 AM"},{f:3,t:"bro did you see that new JS framework drop?",time:"9:45 AM"}],
+    4:[{f:4,t:"just landed in Lisbon 🌸",time:"Yesterday"},{f:1,t:"no way!! send pics pleaseee 📸",time:"Yesterday"},{f:4,t:"Lisbon pics coming soon~ 🌸",time:"Yesterday"}],
+    5:[{f:1,t:"hey! free this week?",time:"3h ago"},{f:5,t:"can we hop on a call tmrw?",time:"3h ago"}],
+    6:[{f:1,t:"loved your latest project!",time:"1d ago"},{f:6,t:"tysm for the feedback 💕",time:"1d ago"}],
+  };
+
+  function renderPage(){
+    return `
+    <div class="page-header"><h2>💌 Messages</h2><button class="header-btn" onclick="showToast('✏️ New message~')">✏️</button></div>
+    <div style="display:flex;height:calc(100vh - 62px)">
+      <div style="width:270px;border-right:2px solid var(--b1);overflow-y:auto;flex-shrink:0">
+        <div style="padding:10px 12px;border-bottom:2px solid var(--b1)">
+          <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search~ 🌸"></div>
+        </div>
+        ${MSGS_LIST.map(m=>{
+          const u=getUserById(m.userId);
+          return `<div onclick="openChat(${m.userId})" style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:2px solid var(--b1);cursor:pointer;transition:background .15s" onmouseover="this.style.background='rgba(255,110,180,0.07)'" onmouseout="this.style.background=''">
+            <div style="position:relative;flex-shrink:0">
+              <div style="width:42px;height:42px;border-radius:50%;padding:2px;background:var(--grd)"><img src="${u.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)"></div>
+              <div style="position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--bg)"></div>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:13px;font-weight:800;color:var(--t1)">${u.name}</span><span style="font-size:10px;color:var(--t3)">${m.time}</span></div>
+              <div style="font-size:11px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.lastMsg}</div>
+            </div>
+            ${m.unread>0?`<span style="background:var(--pk);color:white;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">${m.unread}</span>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+      <div id="chat-area" style="flex:1;display:flex;flex-direction:column">
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+          <div style="font-size:48px">💌</div>
+          <div style="font-family:'Fredoka One',sans-serif;font-size:18px;color:var(--t2)">Your Messages</div>
+          <div style="font-size:13px;font-weight:600;color:var(--t3)">Kisi pe click karo~ 🌸</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function openChat(userId){
+    activeChat=userId;
+    const user=getUserById(userId);
+    const me=getMe();
+    const msgs=CHATS[userId]||[];
+    document.getElementById('chat-area').innerHTML=`
+      <div style="padding:12px 16px;border-bottom:2px solid var(--b1);display:flex;align-items:center;gap:10px;background:var(--s1)">
+        <div style="width:38px;height:38px;border-radius:50%;padding:2px;background:var(--grd)"><img src="${user.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)"></div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:800;color:var(--t1)">${user.name}</div><div style="font-size:11px;font-weight:600;color:#22c55e">● Online</div></div>
+        <button class="header-btn" onclick="showToast('📞 Calling~')">📞</button>
+        <button class="header-btn" onclick="showToast('📹 Video~')">📹</button>
+      </div>
+      <div id="msg-body" style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+        ${msgs.map(msg=>{
+          const isMe=msg.f===1;
+          return `<div style="display:flex;justify-content:${isMe?'flex-end':'flex-start'};gap:8px;align-items:flex-end">
+            ${!isMe?`<img src="${user.avatar}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0">`:''}
+            <div style="max-width:65%">
+              <div style="background:${isMe?'var(--grd)':'var(--s2)'};color:${isMe?'white':'var(--t1)'};padding:9px 14px;border-radius:${isMe?'18px 18px 4px 18px':'18px 18px 18px 4px'};font-size:13px;font-weight:600;line-height:1.5;border:${isMe?'none':'2px solid var(--b1)'}">
+                ${msg.t}
+              </div>
+              <div style="font-size:10px;color:var(--t3);margin-top:2px;text-align:${isMe?'right':'left'}">${msg.time}</div>
+            </div>
+            ${isMe?`<img src="${me.avatar}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0">`:''}
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="padding:10px 14px;border-top:2px solid var(--b1);display:flex;gap:9px;align-items:center;background:var(--s1)">
+        <button style="font-size:18px;background:none;border:none;cursor:pointer" onclick="showToast('📷')">📷</button>
+        <button style="font-size:18px;background:none;border:none;cursor:pointer" onclick="showToast('😊')">😊</button>
+        <input id="msg-inp" type="text" placeholder="Type a message~ 💕" style="flex:1;background:var(--s2);border:2px solid var(--b1);border-radius:999px;padding:9px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--t1);outline:none" onkeydown="if(event.key==='Enter')sendMsg(${userId})">
+        <button onclick="sendMsg(${userId})" style="background:var(--grd);color:white;border:none;width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;box-shadow:var(--shadow-sm);transition:all .2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''">↗</button>
+      </div>`;
+    setTimeout(()=>{const b=document.getElementById('msg-body');if(b)b.scrollTop=b.scrollHeight;},50);
+  }
+
+  function sendMsg(userId){
+    const inp=document.getElementById('msg-inp');
+    const text=inp?.value.trim();
+    if(!text)return;
+    if(!CHATS[userId])CHATS[userId]=[];
+    CHATS[userId].push({f:1,t:text,time:'Just now'});
+    inp.value='';
+    openChat(userId);
+    showToast('💌 Sent~ ✨');
+  }
+
+  document.getElementById('root').innerHTML=`
+    <div class="app-layout">
+      ${renderSidebar('messages')}
+      <main class="main-content" style="overflow:hidden">${renderPage()}</main>
+      ${renderRightPanel()}
+    </div>
+    ${renderComposeModal()}`;
+</script>
+</body>
+</html>

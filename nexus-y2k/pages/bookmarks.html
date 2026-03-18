@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Bookmarks 🌟</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <meta name="theme-color" content="#ff6eb4">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="toast-container" class="toast-container"></div>
+<script src="../js/images.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  let activeTab = 'all';
+
+  function renderPage(){
+    const saved = POSTS.filter(p => p.bookmarked);
+    return `
+    <div class="page-header">
+      <h2>🌟 Bookmarks</h2>
+      <button class="header-btn" onclick="clearAll()">🗑️</button>
+    </div>
+
+    <div style="padding:14px 18px;border-bottom:2px solid var(--b1);background:var(--s1)">
+      <div style="font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--t2)">${saved.length} saved posts 🌸</div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab ${activeTab==='all'?'active':''}"   onclick="switchTab('all')">All 🌟</div>
+      <div class="tab ${activeTab==='posts'?'active':''}" onclick="switchTab('posts')">Posts ✍️</div>
+      <div class="tab ${activeTab==='media'?'active':''}" onclick="switchTab('media')">Media 📸</div>
+    </div>
+
+    <div id="bm-content">${renderTab()}</div>`;
+  }
+
+  function renderTab(){
+    let posts = POSTS.filter(p => p.bookmarked);
+    if(activeTab === 'media') posts = posts.filter(p => p.image);
+
+    if(!posts.length) return `
+      <div class="empty-state">
+        <div class="emoji">🌟</div>
+        <h3>${activeTab==='media'?'No media saved~':'Nothing saved yet~'}</h3>
+        <p>Tap 🌟 on any post to save it here 💕</p>
+      </div>`;
+
+    if(activeTab === 'media'){
+      return `<div class="explore-grid" style="padding:4px">
+        ${posts.map(p=>`
+          <div class="explore-item" onclick="showToast('👁 Viewing~')">
+            <img src="${p.image}" alt="media" loading="lazy">
+            <div class="explore-overlay">
+              <span class="explore-stat">💖 ${fmt(p.likes)}</span>
+              <span class="explore-stat">💬 ${fmt(p.comments)}</span>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    return posts.map((p,i)=>`
+      <div style="position:relative">
+        ${renderPost(p,i)}
+        <button onclick="removeBookmark(${p.id})" title="Remove bookmark"
+          style="position:absolute;top:14px;right:14px;background:var(--s2);border:2px solid var(--b2);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;color:var(--pk);cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s"
+          onmouseover="this.style.background='var(--rd);this.style.color='white'" onmouseout="this.style.background='var(--s2)'">
+          Remove ✕
+        </button>
+      </div>`).join('');
+  }
+
+  function switchTab(tab){
+    activeTab=tab;
+    document.querySelectorAll('.tab').forEach((t,i)=>{
+      const tabs=['all','posts','media'];
+      t.classList.toggle('active',tabs[i]===tab);
+    });
+    document.getElementById('bm-content').innerHTML=renderTab();
+  }
+
+  function removeBookmark(id){
+    const post=POSTS.find(p=>p.id===id);
+    if(post){ post.bookmarked=false; }
+    document.getElementById('bm-content').innerHTML=renderTab();
+    showToast('Removed from bookmarks~');
+  }
+
+  function clearAll(){
+    if(!POSTS.filter(p=>p.bookmarked).length){ showToast('Nothing to clear~ 🌸'); return; }
+    POSTS.forEach(p=>p.bookmarked=false);
+    document.getElementById('bm-content').innerHTML=renderTab();
+    showToast('🗑️ All bookmarks cleared~');
+  }
+
+  document.getElementById('root').innerHTML=`
+    <div class="app-layout">
+      ${renderSidebar('bookmarks')}
+      <main class="main-content">${renderPage()}</main>
+      ${renderRightPanel()}
+    </div>
+    ${renderComposeModal()}`;
+</script>
+</body>
+</html>
