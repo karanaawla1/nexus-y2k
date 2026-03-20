@@ -1,48 +1,50 @@
 <div align="center">
 
 ```
-███╗   ██╗███████╗██╗  ██╗██╗   ██╗███████╗
-████╗  ██║██╔════╝╚██╗██╔╝██║   ██║██╔════╝
-██╔██╗ ██║█████╗   ╚███╔╝ ██║   ██║███████╗
-██║╚██╗██║██╔══╝   ██╔██╗ ██║   ██║╚════██║
-██║ ╚████║███████╗██╔╝ ██╗╚██████╔╝███████║
-╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+ ███╗   ██╗███████╗██╗  ██╗██╗   ██╗███████╗
+ ████╗  ██║██╔════╝╚██╗██╔╝██║   ██║██╔════╝
+ ██╔██╗ ██║█████╗   ╚███╔╝ ██║   ██║███████╗
+ ██║╚██╗██║██╔══╝   ██╔██╗ ██║   ██║╚════██║
+ ██║ ╚████║███████╗██╔╝ ██╗╚██████╔╝███████║
+ ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝
 ```
 
-### ✦ *where worlds connect* ✦
+**✦ where worlds connect ✦**
 
 [![Live Demo](https://img.shields.io/badge/🌸_Live_Demo-nexus--y2k.netlify.app-ff6eb4?style=for-the-badge)](https://nexus-y2k.netlify.app)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/nexus-y2k/deploy-status)](https://nexus-y2k.netlify.app)
+[![Netlify Status](https://img.shields.io/badge/Netlify-Deployed-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://nexus-y2k.netlify.app)
+[![HTML5](https://img.shields.io/badge/HTML5-ff6eb4?style=for-the-badge&logo=html5&logoColor=white)](https://nexus-y2k.netlify.app)
+[![CSS3](https://img.shields.io/badge/CSS3-c084fc?style=for-the-badge&logo=css3&logoColor=white)](https://nexus-y2k.netlify.app)
+[![JavaScript](https://img.shields.io/badge/JavaScript-67e8f9?style=for-the-badge&logo=javascript&logoColor=black)](https://nexus-y2k.netlify.app)
 
-**A Y2K pastel-themed social media app — pure HTML, CSS & JS. No frameworks. No build tools. Just vibes.** 🌸
+<br/>
 
-<br>
+> **A Y2K pastel-themed social media frontend** — built from scratch with zero frameworks, zero dependencies, and zero compromises. Pure HTML, CSS & JS. Just vibes. 🌸
 
-![HTML](https://img.shields.io/badge/HTML5-ff6eb4?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-c084fc?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-67e8f9?style=for-the-badge&logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Deployed-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+<br/>
 
-<br>
-
-> 🔗 **[nexus-y2k.netlify.app](https://nexus-y2k.netlify.app)** — Live & deployed ✦
+🔗 **[nexus-y2k.netlify.app](https://nexus-y2k.netlify.app)** — Live & deployed ✦
 
 </div>
 
 ---
 
-## ✨ what is nexus?
+## 🌸 What is Nexus?
 
-> *"Products feel magical not from features — it's the micro-moments between actions. The animations, the empty states, the error messages. That's where the soul lives."*
+Nexus is a **fully functional social media frontend** with a Y2K pastel aesthetic — think hot pink, lavender, and cyber cyan. It's not a template. It's not a clone. It's a complete, navigable, 6-page app built without a single `npm install`.
 
-Nexus is a fully functional **Y2K pastel-themed social media frontend** built with zero dependencies. 6 pages, dark mode, mobile responsive, sparkle animations — open and enjoy!
+- 6 fully navigable pages with real interactions
+- Dark mode with localStorage persistence
+- Mobile responsive with bottom nav + FAB
+- Sparkle animations on every click ✨
+- No build step — just open and it works
 
 ---
 
-## 🚀 quick start
+## 🚀 Quick Start
 
 ```bash
-# Option 1 — Just visit the live site
+# Option 1 — Visit live (recommended)
 https://nexus-y2k.netlify.app
 
 # Option 2 — Run locally
@@ -51,122 +53,112 @@ cd nexus-y2k
 open index.html
 ```
 
-> No npm install. No build step. Just open `index.html` and it works. 🌸
+> No dependencies. No bundler. No config. Open `index.html` and you're in. 🌸
 
 ---
 
-## 🗂️ file structure
+## 🗂️ Project Structure
 
 ```
 nexus-y2k/
 │
-├── 📄 index.html                  ← home feed
+├── index.html                   ← home feed
 │
-├── 📁 pages/
-│   ├── 📄 explore.html            ← trending + photos + people
-│   ├── 📄 notifications.html      ← all your pings
-│   ├── 📄 messages.html           ← chat interface
-│   ├── 📄 bookmarks.html          ← saved posts
-│   └── 📄 profile.html            ← your world
+├── pages/
+│   ├── explore.html             ← trending + photos + people
+│   ├── notifications.html       ← all your pings
+│   ├── messages.html            ← chat interface
+│   ├── bookmarks.html           ← saved posts
+│   └── profile.html             ← your world
 │
-├── 📁 css/
-│   └── 🎨 main.css                ← everything pretty
+├── css/
+│   └── main.css                 ← all the pretty
 │
-├── 📁 js/
-│   ├── 🖼️  images.js              ← image config
-│   ├── 🗄️  data.js                ← mock users + posts
-│   └── ⚙️  app.js                 ← shared logic + components
+├── js/
+│   ├── images.js                ← image config
+│   ├── data.js                  ← mock users + posts
+│   └── app.js                   ← shared logic + components
 │
-└── 📁 images/
-    └── favicon.svg                ← the nexus logo
+└── images/
+    └── favicon.svg              ← the nexus logo
 ```
 
 ---
 
-## 🌈 pages at a glance
+## 📄 Pages
 
-| page | what's inside |
+| Page | What's Inside |
 |------|--------------|
-| 🏠 **Home** | stories · feed · compose · like · repost · bookmark |
-| 🌈 **Explore** | trending topics · photo grid · people search |
-| 🔔 **Notifications** | all · mentions · likes · follows · mark read |
-| 💌 **Messages** | chat list · real-time conversation UI · send messages |
-| 🌟 **Bookmarks** | saved posts · media tab · remove + clear all |
-| 🦋 **Profile** | SVG banner · stats · posts · media · liked tabs |
+| 🏠 **Home** | Stories bar · Feed · Post composer · Like · Repost · Bookmark |
+| 🌈 **Explore** | Trending topics · Photo grid · People search |
+| 🔔 **Notifications** | All · Mentions · Likes · Follows · Mark as read |
+| 💌 **Messages** | Chat list · Conversation UI · Send messages |
+| 🌟 **Bookmarks** | Saved posts · Media tab · Remove + Clear all |
+| 🦋 **Profile** | SVG banner · Stats · Posts · Media · Liked tabs |
 
 ---
 
-## 🎨 design system
+## 🎨 Design System
 
 ```
-Colors ────────────────────────────────────
-  Primary     #ff6eb4   ██  Hot Pink
-  Secondary   #c084fc   ██  Lavender
-  Accent      #67e8f9   ██  Cyber Cyan
-  Background  #fdf0f8   ██  Blush White
-  Dark Mode   #0e0a14   ██  Deep Purple Black
+Colors
+  Primary     #ff6eb4   Hot Pink
+  Secondary   #c084fc   Lavender  
+  Accent      #67e8f9   Cyber Cyan
+  Background  #fdf0f8   Blush White
+  Dark Mode   #0e0a14   Deep Purple Black
 
-Fonts ─────────────────────────────────────
-  Display     Fredoka One   — bubbly, bold, iconic
-  Body        Nunito        — rounded, warm, readable
-```
-
----
-
-## 📱 features
-
-```
-✦ 6 fully navigable pages
-✦ dark mode — saved to localStorage
-✦ mobile responsive — bottom nav + FAB
-✦ sparkle animation on every interaction ✨
-✦ like, repost, bookmark, share
-✦ post composer — live posts in feed
-✦ real chat interface
-✦ stories bar with gradient rings
-✦ trending + explore photo grid
-✦ Y2K pastel aesthetic — light + dark
-✦ deployed live on Netlify 🚀
+Typography
+  Display     Fredoka One    bubbly, bold, Y2K-iconic
+  Body        Nunito         rounded, warm, readable
 ```
 
 ---
 
-## 🌙 dark / light mode
+## ⚙️ Tech Stack
 
-Click the 🌙 toggle next to the Nexus logo in the sidebar. Your preference is saved — every time you come back, your vibe is remembered. 💜
-
----
-
-## 🛠️ tech stack
-
-| what | how |
-|------|-----|
+| Layer | Tech |
+|-------|------|
 | Structure | Semantic HTML5 |
-| Styling | Pure CSS3 — variables, animations, grid, flexbox |
+| Styling | Pure CSS3 — variables, grid, flexbox, animations |
 | Logic | Vanilla JavaScript — zero dependencies |
 | Fonts | Google Fonts — Fredoka One + Nunito |
 | Images | Picsum Photos + Pravatar |
-| Hosting | **Netlify** — [nexus-y2k.netlify.app](https://nexus-y2k.netlify.app) |
+| Hosting | Netlify |
 
 ---
 
-## 🤍 interactions
+## ✨ Interactions
 
-```
-🤍 → 💖     like a post
-🔁          repost
-🌟          save to bookmarks
-✦           new post modal
-💌          open chat
-🌙 / ☀️     dark / light mode
-✨           sparkle on every click
-```
+| Action | Result |
+|--------|--------|
+| 🤍 tap | → 💖 post liked |
+| 🔁 tap | repost |
+| 🌟 tap | saved to bookmarks |
+| ✦ compose | new post modal |
+| 💌 open | chat interface |
+| 🌙 / ☀️ toggle | dark / light mode |
+| any click | sparkle animation ✨ |
 
 ---
 
-## 📸 preview
+## 💡 What I Learned
 
-> 🔗 Visit live → **[nexus-y2k.netlify.app](https://nexus-y2k.netlify.app)**
+Building Nexus without any frameworks forced a deeper understanding of:
+
+- **DOM manipulation** — building reusable components in vanilla JS without React
+- **CSS architecture** — managing a full app's styles using only CSS variables and BEM-style conventions
+- **State management** — persisting dark mode and interactions without a state library
+- **Responsive design** — mobile-first layout with a bottom nav that adapts to any screen
+
+---
+
+## 🛠️ What's Next
+
+- [ ] Backend integration with Spring Boot REST API
+- [ ] Real auth with JWT
+- [ ] WebSocket-based live messaging
+- [ ] PostgreSQL for persistent data
 
 ---
 
